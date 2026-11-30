@@ -1,16 +1,18 @@
 package com.uniajc.modelo;
 
+import java.math.BigDecimal;
+
 public class InscripcionCurso {
 
     private int idInscripcion;
     private Estudiante estudiante;
     private Grupo grupo;
-    private float notaFinal;
+    private BigDecimal notaFinal;
     private String estado;
 
     public InscripcionCurso() {}
 
-    public InscripcionCurso(int idInscripcion, Estudiante estudiante, Grupo grupo, float notaFinal, String estado) {
+    public InscripcionCurso(int idInscripcion, Estudiante estudiante, Grupo grupo, BigDecimal notaFinal, String estado) {
         this.idInscripcion = idInscripcion;
         this.estudiante = estudiante;
         this.grupo = grupo;
@@ -36,10 +38,10 @@ public class InscripcionCurso {
     public void setGrupo(Grupo grupo) {
         this.grupo = grupo;
     }
-    public float getNotaFinal() {
+    public BigDecimal getNotaFinal() {
         return notaFinal;
     }
-    public void setNotaFinal(float notaFinal) {
+    public void setNotaFinal(BigDecimal notaFinal) {
         this.notaFinal = notaFinal;
     }
     public String getEstado() {
