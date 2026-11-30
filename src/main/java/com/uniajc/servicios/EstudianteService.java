@@ -5,8 +5,10 @@ import com.uniajc.modelo.Estudiante;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 public class EstudianteService {
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
     private final EstudianteDao estudianteDao;
 
     public EstudianteService() {
@@ -51,6 +53,12 @@ public class EstudianteService {
         }
         if (estudiante.getNombre() == null || estudiante.getNombre().isBlank()) {
             throw new IllegalArgumentException("El nombre del estudiante es obligatorio.");
+        }
+        if (estudiante.getApellido() == null || estudiante.getApellido().isBlank()) {
+            throw new IllegalArgumentException("El apellido del estudiante es obligatorio.");
+        }
+        if (estudiante.getEmail() == null || !EMAIL_PATTERN.matcher(estudiante.getEmail().trim()).matches()) {
+            throw new IllegalArgumentException("Ingrese un correo electronico valido.");
         }
     }
 
