@@ -4,13 +4,19 @@ public class Docente {
     private int idDocente;
     private String nombre;
     private String especialidad;
+    private String email;
 
     public Docente() {}
     
     public Docente(int idDocente, String nombre, String especialidad) {
+        this(idDocente, nombre, especialidad, null);
+    }
+
+    public Docente(int idDocente, String nombre, String especialidad, String email) {
         this.idDocente = idDocente;
         this.nombre = nombre;
         this.especialidad = especialidad;
+        this.email = email;
     }
 
     // Getters and Setters
@@ -32,5 +38,10 @@ public class Docente {
     public void setEspecialidad(String especialidad) {
         this.especialidad = especialidad;
     }
-    
+    public String getEmail() {
+        return email;
+    }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }
