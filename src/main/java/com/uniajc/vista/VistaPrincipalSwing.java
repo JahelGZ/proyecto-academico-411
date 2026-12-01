@@ -41,7 +41,7 @@ public class VistaPrincipalSwing extends JFrame {
         contenido.add(new VistaDocenteSwing(docentes), DOCENTES);
         contenido.add(new VistaMateriaSwing(materias), MATERIAS);
         contenido.add(new VistaGrupoSwing(grupos), GRUPOS);
-        contenido.add(new VistaInscripcionCursoSwing(inscripciones), INSCRIPCIONES);
+        contenido.add(new VistaInscripcionCursoSwing(inscripciones, estudiantes, grupos), INSCRIPCIONES);
 
         JPanel opciones = new JPanel(new GridLayout(0, 1, 0, 8));
         ButtonGroup grupoBotones = new ButtonGroup();

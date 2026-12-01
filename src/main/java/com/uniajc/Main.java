@@ -48,7 +48,8 @@ public class Main {
                     case "2" -> new VistaDocente(entrada, docentes).iniciar();
                     case "3" -> new VistaMateria(entrada, materias).iniciar();
                     case "4" -> new VistaGrupo(entrada, grupos).iniciar();
-                    case "5" -> new VistaInscripcionCurso(entrada, inscripciones).iniciar();
+                    case "5" -> new VistaInscripcionCurso(
+                            entrada, inscripciones, estudiantes, grupos).iniciar();
                     case "0" -> {
                         return;
                     }
