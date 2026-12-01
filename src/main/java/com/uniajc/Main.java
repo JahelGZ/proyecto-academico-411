@@ -1,59 +1,54 @@
 package com.uniajc;
 
 import com.uniajc.controlador.ControladorEstudiante;
+import com.uniajc.controlador.ControladorDocente;
 import com.uniajc.controlador.ControladorGrupo;
 import com.uniajc.controlador.ControladorInscripcionCurso;
+import com.uniajc.controlador.ControladorMateria;
 import com.uniajc.dao.GrupoDao;
 import com.uniajc.dao.InscripcionCursoDao;
 import com.uniajc.db.ConexionDatabase;
 import com.uniajc.servicios.GrupoService;
 import com.uniajc.servicios.InscripcionCursoService;
+import com.uniajc.vista.VistaDocente;
+import com.uniajc.vista.VistaMateria;
+import com.uniajc.vista.VistaPrincipalSwing;
 import com.uniajc.vista.VistaEstudiante;
-import com.uniajc.vista.VistaEstudianteSwing;
 import com.uniajc.vista.VistaGrupo;
-import com.uniajc.vista.VistaGrupoSwing;
 import com.uniajc.vista.VistaInscripcionCurso;
-import com.uniajc.vista.VistaInscripcionCursoSwing;
 import java.util.Scanner;
-import javax.swing.JFrame;
-import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
         var estudiantes = new ControladorEstudiante();
+        var docentes = new ControladorDocente();
+        var materias = new ControladorMateria();
         var grupos = new ControladorGrupo(new GrupoService(new GrupoDao()));
         var inscripciones = new ControladorInscripcionCurso(new InscripcionCursoService(new InscripcionCursoDao()));
         if (args.length > 0 && "--consola".equals(args[0])) {
-            iniciarConsola(estudiantes, grupos, inscripciones);
+            iniciarConsola(estudiantes, docentes, materias, grupos, inscripciones);
         } else {
-            SwingUtilities.invokeLater(() -> {
-                var ventana = new JFrame("Sistema Académico");
-                var modulos = new JTabbedPane();
-                modulos.addTab("Estudiantes", new VistaEstudianteSwing(estudiantes));
-                modulos.addTab("Grupos", new VistaGrupoSwing(grupos));
-                modulos.addTab("Inscripciones", new VistaInscripcionCursoSwing(inscripciones));
-                ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-                ventana.setContentPane(modulos);
-                ventana.setSize(960, 560);
-                ventana.setLocationRelativeTo(null);
-                ventana.setVisible(true);
-            });
+            SwingUtilities.invokeLater(() -> new VistaPrincipalSwing(
+                    estudiantes, docentes, materias, grupos, inscripciones).setVisible(true));
         }
     }
 
-    private static void iniciarConsola(ControladorEstudiante estudiantes, ControladorGrupo grupos,
+    private static void iniciarConsola(ControladorEstudiante estudiantes, ControladorDocente docentes,
+                                       ControladorMateria materias, ControladorGrupo grupos,
                                        ControladorInscripcionCurso inscripciones) {
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("1. Estudiantes  2. Grupos  3. Inscripciones  0. Salir");
+                System.out.println("1. Estudiantes  2. Docentes  3. Materias  4. Grupos  5. Inscripciones  0. Salir");
                 if (!entrada.hasNextLine()) {
                     return;
                 }
                 switch (entrada.nextLine().trim()) {
                     case "1" -> new VistaEstudiante(entrada, estudiantes).iniciar();
-                    case "2" -> new VistaGrupo(entrada, grupos).iniciar();
-                    case "3" -> new VistaInscripcionCurso(entrada, inscripciones).iniciar();
+                    case "2" -> new VistaDocente(entrada, docentes).iniciar();
+                    case "3" -> new VistaMateria(entrada, materias).iniciar();
+                    case "4" -> new VistaGrupo(entrada, grupos).iniciar();
+                    case "5" -> new VistaInscripcionCurso(entrada, inscripciones).iniciar();
                     case "0" -> {
                         return;
                     }
