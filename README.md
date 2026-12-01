@@ -61,4 +61,27 @@ Usa el archivo `config.properties` en la raíz para configurar tu conexión a My
 ---
 *Recuerda: El Modelo nunca debe hablar con el usuario (sin System.out). El Controlador orquesta y la Vista interactúa.*
 
+## Pruebas y ejecución
+
+Ejecuta las pruebas unitarias con:
+
+```bash
+mvn test
+```
+
+Para crear el JAR ejecutable con el controlador JDBC de PostgreSQL incluido:
+
+```bash
+mvn clean package
+java -jar target\academico41120262-1.0-SNAPSHOT.jar
+```
+
+Para iniciar la interfaz de consola:
+
+```bash
+java -jar target\academico41120262-1.0-SNAPSHOT.jar --consola
+```
+
+`config.properties` debe estar disponible en el directorio desde el que se ejecuta el JAR. No se incluye en el JAR para evitar empaquetar credenciales.
+
 Creado para una prueba.
