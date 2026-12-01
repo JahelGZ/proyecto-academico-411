@@ -1,9 +1,26 @@
-# PRÁCTICA ACADÉMICA - SISTEMA DE GESTIÓN UNIAJC (MVC + DB)
+# Sistema Académico UNIAJC
 
-## Objetivo
-Replicar el ecosistema académico propuesto en el diagrama Mermaid, siguiendo los estándares de arquitectura en capas (Entidad, DAO, Service, Controller, Vista).
+Aplicación de escritorio desarrollada como proyecto académico para organizar la información de estudiantes, docentes y materias. El sistema permite crear grupos de clase, inscribir estudiantes y registrar sus calificaciones en una base de datos PostgreSQL alojada en Neon.
 
-## Diagrama del Ecosistema
+## Integrantes
+
+- Jahel Alejandro Gutierrez Enriquez
+- Alejandro Mosquera Corrales
+
+## Qué permite hacer
+
+| Módulo | Función |
+| --- | --- |
+| Estudiantes | Registrar y consultar los datos personales y de contacto de los estudiantes. |
+| Docentes | Administrar los datos de los docentes, su especialidad y su correo. |
+| Materias | Gestionar las materias y su número de créditos. |
+| Grupos | Asociar una materia con un docente y definir el aula y el horario. |
+| Inscripciones | Vincular un estudiante con un grupo, registrar su nota final y consultar el estado de la inscripción. |
+
+El recorrido comienza con el registro de una materia y un docente. Con ambos se crea un grupo, al que después se inscribe un estudiante. La nota final puede quedar pendiente hasta que se registre una calificación.
+
+## Diagrama del ecosistema académico
+
 ```mermaid
 classDiagram
     class Estudiante {
@@ -47,18 +64,10 @@ classDiagram
     Docente "1" -- "*" Grupo : imparte
 ```
 
-## Instrucciones para el Estudiante:
-1.  **Crea tu propia rama:** `feature/practica-[TuNombre]`.
-2.  **Entidad:** Crea las clases en el paquete `com.uniajc.modelo` para las entidades restantes.
-3.  **DAO:** Implementa la persistencia en `com.uniajc.modelo` usando JDBC y `ConexionDatabase`.
-4.  **Servicio:** Agrega la lógica de negocio (validaciones de integridad).
-5.  **Vistas:** Implementa interfaces tanto para Scanner como para Swing.
-6.  **Pruebas:** Asegúrate de que tu código pase los tests de validación del docente.
+## Cómo está construido
 
-## Configuración de BD:
-Usa el archivo `config.properties` en la raíz para configurar tu conexión a MySQL, Postgres (Neon) o SQLite local.
+El proyecto usa Java 17, Maven y PostgreSQL. Cuenta con vistas de escritorio en Swing y vistas de consola. Sigue una arquitectura MVC con capas de servicio y DAO. Las vistas reciben los datos del usuario, los controladores coordinan las operaciones, los servicios aplican las validaciones y los DAO acceden a PostgreSQL mediante JDBC.
 
----
-*Recuerda: El Modelo nunca debe hablar con el usuario (sin System.out). El Controlador orquesta y la Vista interactúa.*
+Para configurar la conexión, coloca `config.properties` en la raíz del proyecto con las propiedades `URL`, `USERNAME` y `PASSWORD` de tu entorno. El archivo está excluido de Git.
 
-Creado para una prueba.
+Consulta la [guía de implementación](GUIA-IMPLEMENTACION.md) para ver el esquema de la base de datos y las convenciones del proyecto.
